@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: codepulse
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_PGLITE
+        value: "false"
+      - key: PGSSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: FREE_AI_LIMIT
+        value: "3"
+      - key: MAX_GEN_PROMPTS
+        value: "10"

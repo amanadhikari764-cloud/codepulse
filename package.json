@@ -1,0 +1,27 @@
+{
+  "name": "codepules",
+  "version": "1.0.0",
+  "description": "AI-powered classroom assessment platform: PDF to exam, live sessions, auto-grading, anti-cheat, analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db": "node scripts/pg-gateway.js",
+    "dev": "node --watch server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "pg-gateway": "^0.3.0-beta.4",
+    "ws": "^8.18.0"
+  }
+}

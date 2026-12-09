@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CodePules</title>
+<meta name="claude:search" content="Classroom assessment platform for teachers and students. Turn pasted text or a PDF into multiple choice, fill-in-the-blank, short answer and coding questions, publish with a 6-digit join code, run a proctored exam with an integrity score, and review class analytics. Like Quizizz plus LeetCode in a clean Mac-style window.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--side:#f3f3f5;--line:#e4e4e8;--tx:#1c1c1e;--mu:#6b6b73;--ac:#0b62d6;--ok:#12803f;--bad:#c9252d;--warn:#a85d00;--sel:#e6eefb;--code:#f7f7f9;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1e1e20;--side:#252528;--line:#38383c;--tx:#ececf0;--mu:#9a9aa4;--ac:#4c9aff;--ok:#4cc27a;--bad:#ff6b73;--warn:#e8a04a;--sel:#26324a;--code:#161618}}
+:root[data-theme=dark]{--bg:#1e1e20;--side:#252528;--line:#38383c;--tx:#ececf0;--mu:#9a9aa4;--ac:#4c9aff;--ok:#4cc27a;--bad:#ff6b73;--warn:#e8a04a;--sel:#26324a;--code:#161618}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{height:100%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}.app.x{grid-template-columns:1fr}.app.x .side{display:none}
+.side{background:var(--side);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.dots{display:flex;gap:7px;padding:2px 4px 12px}.dots i{width:12px;height:12px;border-radius:50%}
+.brand{font-weight:650;font-size:15px;display:flex;align-items:center;gap:8px;padding:0 4px 8px}.brand span{background:var(--ok);color:#fff;font:600 11px ui-monospace,Menlo,monospace;padding:3px 5px;border-radius:5px}
+.seg{display:flex;background:var(--line);border-radius:8px;padding:2px;margin-bottom:6px}.seg button{flex:1;border:0;background:none;padding:5px;border-radius:6px;color:var(--mu);font:inherit;cursor:pointer}.seg .on{background:var(--bg);color:var(--tx);box-shadow:0 1px 2px #0002}
+nav{display:flex;flex-direction:column;gap:2px}nav button{text-align:left;border:0;background:none;padding:7px 10px;border-radius:7px;font:inherit;color:var(--tx);cursor:pointer;display:flex;justify-content:space-between}nav button:hover{background:var(--line)}nav .on{background:var(--sel);color:var(--ac);font-weight:600}nav em{font-style:normal;color:var(--mu)}
+main{display:flex;flex-direction:column;min-width:0;overflow:auto}
+.bar{min-height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 22px;background:var(--bg);flex-shrink:0}.bar b{font-size:15px}.sp{flex:1}
+.pg{padding:22px;max-width:960px;width:100%;display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}.card.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0}
+.mu{color:var(--mu)}p{margin:6px 0}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;outline:0}input:focus,textarea:focus,select:focus,.btn:focus-visible,nav button:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+textarea{width:100%;resize:vertical}.wide{width:100%}
+.btn{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--tx);padding:6px 12px;border-radius:7px;cursor:pointer}.btn:hover{background:var(--side)}.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pri:hover{filter:brightness(1.08)}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--side);border:1px solid var(--line);color:var(--mu);white-space:nowrap}.pill.g{color:var(--ok);border-color:currentColor;background:none}.pill.w{color:var(--warn);border-color:currentColor;background:none}.pill.r{color:var(--bad);border-color:currentColor;background:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);background:none;color:var(--tx);border-radius:6px;padding:3px 8px;cursor:pointer}.chip.on{background:var(--sel);border-color:var(--ac);color:var(--ac)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mu);font-weight:500}tr[data-a]{cursor:pointer}tr[data-a]:hover{background:var(--side)}
+.code,pre{font:13px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}.code{width:100%;min-height:260px;tab-size:2;white-space:pre;background:var(--code)}pre{background:var(--code);border:1px solid var(--line);border-radius:7px;padding:10px;overflow:auto;margin:6px 0}
+.big{font-size:40px;font-weight:650;letter-spacing:-.02em}.hd .code{font-size:30px;font-weight:600;letter-spacing:.08em;width:auto;min-height:0;border:0}
+.empty{margin:auto;text-align:center;padding:40px;max-width:380px}.empty h3{margin:0 0 4px}
+.drop{display:block;border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--mu);cursor:pointer}
+.exam{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}.qp,.ap{padding:28px;overflow:auto}.qp{border-right:1px solid var(--line)}.qp h2{font-size:20px;font-weight:600;line-height:1.35;max-width:60ch}.ap{background:var(--code)}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:11px 14px;margin-bottom:8px;cursor:pointer}.opt:has(input:checked){border-color:var(--ac);background:var(--sel)}
+.foot{border-top:1px solid var(--line);padding:10px 22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.foot .chip.d{background:var(--side)}
+.out{margin-top:8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hist{display:flex;gap:10px;align-items:flex-end;height:120px}.hb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mu)}.bb{width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.meter{height:6px;background:var(--line);border-radius:4px;flex:1;min-width:80px}.meter i{display:block;height:100%;border-radius:4px;background:var(--ok)}.meter.r i{background:var(--bad)}
+.hint{background:var(--sel);border-radius:7px;padding:9px 12px;margin-top:8px}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);align-items:center}.dots{display:none}nav{flex-direction:row;flex-wrap:wrap}.exam{grid-template-columns:1fr}.qp{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="app"><aside class="side" id="sd"></aside><main id="mn"></main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let tok=LS.get('cp.tok')||'',role='t',view=tok?'create':'login',exam=null,selS=null,drillId=null,reviewSub=null,S=[],SUBS=[],HIST=[],LIM=null,customKey='',off=0,dirty=false;
+let D=JSON.parse(LS.get('cp.draft')||'null')||{title:'Untitled assessment',qs:[]};
+const saveD=()=>LS.set('cp.draft',JSON.stringify(D)),uid=()=>Math.random().toString(36).slice(2,9),clone=o=>JSON.parse(JSON.stringify(o)),now=()=>Date.now()+off;
+async function api(m,u,b){const r=await fetch('/api'+u,{method:m,headers:{'content-type':'application/json',...(tok?{authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status==401&&role=='t'&&tok){tok='';LS.del('cp.tok');view='login';render()}throw new Error(j.error||'Request failed')}return j}
+const tip=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tip.h);tip.h=setTimeout(()=>t.className='',2800)};
+const rng=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^h>>>15,2246822507)>>>0)/4294967296)};
+const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TN={mcq:'Multiple choice',blank:'Fill in the blank',short:'Short answer',code:'Coding'};
+const CODE=[{topic:'searching',sig:'arr, target',fn:'binary_search',q:'Write binary_search(arr, target). It returns the index of target in a sorted array, or -1 if it is missing.',tests:[{in:[[1,3,5,7],5],out:2},{in:[[1,3,5,7],4],out:-1},{in:[[],1],out:-1}]},
+ {topic:'strings',sig:'s',fn:'reverse_words',q:'Write reverse_words(s). It returns the words of s in reverse order, joined by single spaces.',tests:[{in:['a b c'],out:'c b a'},{in:['hello'],out:'hello'}]},
+ {topic:'arrays',sig:'arr',fn:'sum_even',q:'Write sum_even(arr). It returns the sum of the even numbers in arr.',tests:[{in:[[1,2,3,4]],out:6},{in:[[]],out:0},{in:[[7]],out:0}]}];
+const starter=q=>`function ${q.fn}(${q.sig||''}) {\n  \n}`,NEW={mcq:()=>({id:uid(),type:'mcq',topic:'general',q:'New question',opts:['Option A','Option B','Option C','Option D'],ans:0,pts:1}),blank:()=>({id:uid(),type:'blank',topic:'general',q:'Fill in the blank: ____',ans:'',pts:1}),short:()=>({id:uid(),type:'short',topic:'general',q:'Explain…',kw:[],pts:2}),code:()=>({...clone(CODE[Math.floor(Math.random()*3)]),id:uid(),type:'code',pts:3})};
+const SAMPLE='Binary search is an algorithm that finds the position of a target value within a sorted array. It compares the target with the middle element and discards half of the remaining elements each step. The time complexity of binary search is logarithmic, which makes it far faster than linear search on large inputs. A hash table stores key and value pairs and uses a hash function to compute an index into an array of buckets. Collisions occur when two different keys produce the same index, and they are usually resolved with chaining or open addressing. Recursion is a technique where a function calls itself to solve smaller instances of the same problem until it reaches a base case.';
+async function pdfText(f){await new Promise((ok,no)=>{if(window.pdfjsLib)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';for(let i=1;i<=Math.min(d.numPages,30);i++){const c=await(await d.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}return t}
+const IW={tab:8,paste:10,copy:4,fs:5,burst:6},EV={tab:'Switched tab or window',paste:'Paste attempt blocked',copy:'Copy or cut blocked',fs:'Left fullscreen',burst:'Large block of text appeared at once'};
+const integ=s=>Math.max(0,100-s.events.reduce((a,e)=>a+IW[e.k],0)),ic=n=>n>=80?'g':n>=50?'w':'r',tm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const bar=(t,x='')=>`<div class="bar"><b>${t}</b><span class="sp"></span>${x}</div>`,empty=(t,d,b='')=>`<div class="empty"><h3>${t}</h3><p class="mu">${d}</p>${b}</div>`;
+const chips=(L,s)=>`<div class="chips">${L.map(x=>`<button class="chip ${x.code==s.code?'on':''}" data-a="sel" data-v="${x.code}">${x.code}</button>`).join('')}</div>`;
+const NAV={t:[['create','Create'],['draft','Review'],['sessions','Live sessions'],['analytics','Analytics'],['bank','Question bank']],s:[['join','Join exam'],['hist','My history']]};
+const side=()=>`<div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="brand"><span>&gt;_</span>CodePules</div><div class="seg"><button data-a="role" data-v="t" class="${role=='t'?'on':''}">Teacher</button><button data-a="role" data-v="s" class="${role=='s'?'on':''}">Student</button></div>${role=='t'&&!tok?'':`<nav>${NAV[role].map(([k,l])=>`<button data-a="nav" data-v="${k}" class="${view==k?'on':''}">${l}${k=='draft'?`<em>${D.qs.length}</em>`:''}</button>`).join('')}</nav>`}${role=='t'&&tok?'<span class="sp"></span><button class="btn" data-a="logout">Sign out</button>':''}`;
+const sess=()=>{const s=S.find(x=>x.code==selS)||S[0];if(s)selS=s.code;return[S,s]};
+function login(){return bar('Teacher sign in')+`<div class="pg" style="max-width:380px"><p class="mu">Sign in to create exams and run live sessions. New here? Create an account with the same form.</p><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password, 8+ characters" autocomplete="current-password"><div class="row"><button class="btn pri" data-a="login">Sign in</button><button class="btn" data-a="register">Create account</button></div></div>`}
+const limBadges=()=>LIM?`<div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill ${LIM.freeAiRemaining?'g':'w'}">Free AI: You have ${LIM.freeAiRemaining} of ${LIM.freeAiLimit} remaining</span><span class="pill ${LIM.genRemaining?'':'r'}">Question prompts: ${LIM.genRemaining} of ${LIM.maxGenPrompts} remaining</span></div>`:'';
+function create(){return bar('Create assessment')+`<div class="pg"><p class="mu">Paste chapter text or choose a PDF. CodePules drafts 5–40 questions, and you review them before anything goes live.</p>
+${limBadges()}
+<label class="drop">Choose a PDF syllabus or chapter<input type="file" id="pdf" accept="application/pdf" hidden></label>
+<textarea id="src" rows="10" placeholder="Or paste text here (at least a few sentences)"></textarea>
+<div class="row"><label>Questions (5–40) <input id="nq" type="number" value="6" min="5" max="40" style="width:76px"></label><input id="ak" type="password" placeholder="Optional: your Gemini / Groq API key" value="${E(customKey)}" style="flex:1;min-width:220px"><span class="sp"></span><button class="btn" data-a="sample">Use sample chapter</button><button class="btn pri" data-a="gen" ${LIM&&LIM.genRemaining<=0?'disabled':''}>Generate questions</button></div><div id="st" class="mu"></div></div>`}
+function body(q,i){const a=`data-qi="${i}"`;
+ if(q.type=='mcq')return q.opts.map((o,j)=>`<div class="row"><span class="mu">${String.fromCharCode(65+j)}</span><input ${a} data-f="o${j}" value="${E(o)}" style="flex:1"></div>`).join('')+`<div class="row"><span class="mu">Correct answer</span><select ${a} data-f="ans">${q.opts.map((o,j)=>`<option value="${j}" ${j==q.ans?'selected':''}>${String.fromCharCode(65+j)}</option>`).join('')}</select></div>`;
+ if(q.type=='blank')return `<div class="row"><span class="mu">Answer</span><input ${a} data-f="ans" value="${E(q.ans)}" style="flex:1"></div>`;
+ if(q.type=='short')return `<div class="row"><span class="mu">Key ideas, comma separated</span><input ${a} data-f="kw" value="${E((q.kw||[]).join(', '))}" style="flex:1"></div>`;
+ return `<div class="row"><span class="mu">Function name</span><input ${a} data-f="fn" value="${E(q.fn)}"><span class="mu">Arguments</span><input ${a} data-f="sig" value="${E(q.sig)}"></div><div class="mu">Test cases (JSON: input list and expected output)</div><textarea ${a} data-f="tests" class="code" style="min-height:110px">${E(JSON.stringify(q.tests))}</textarea>`}
+function draft(){return bar('Review questions',`<input data-f="title" value="${E(D.title)}" style="width:240px" aria-label="Assessment title">`)+`<div class="pg">${limBadges()}<div class="row">${Object.keys(TN).map(k=>`<button class="btn" data-a="add" data-v="${k}">Add ${TN[k].toLowerCase()}</button>`).join('')}</div>
+${D.qs.map((q,i)=>`<div class="card"><div class="row"><span class="pill">${TN[q.type]}</span><span class="pill">${E(q.topic||'general')}</span><span class="sp"></span><label class="mu">Points <input data-qi="${i}" data-f="pts" type="number" min="1" value="${q.pts}" style="width:60px"></label><button class="btn" data-a="del" data-v="${i}">Delete</button></div><textarea data-qi="${i}" data-f="q" rows="2">${E(q.q)}</textarea>${body(q,i)}</div>`).join('')||empty('No questions yet','Generate questions from text or a PDF, or add one by hand.','<button class="btn pri" data-a="nav" data-v="create">Create from text</button>')}
+${D.qs.length?`<div class="card hd"><label>Time limit <input id="dur" type="number" min="1" value="20" style="width:70px"> minutes</label><span class="sp"></span><button class="btn pri" data-a="publish">Publish session</button></div>`:''}</div>`}
+function sessions(){const[L,s]=sess();if(!s)return bar('Live sessions')+empty('No sessions yet','Publish a reviewed assessment to get a 6-digit join code.','<button class="btn pri" data-a="nav" data-v="draft">Go to review</button>');
+ const subs=SUBS.filter(x=>!x.practice).sort((a,b)=>(b.pct??-1)-(a.pct??-1)||a.started-b.started),dr=SUBS.find(x=>x.id==drillId),qs=s.questions;
+ return bar('Live sessions',chips(L,s))+`<div class="pg"><div class="card hd"><div><div class="code">${s.code}</div><div class="mu">${E(s.title)}, ${qs.length} questions, ${s.dur} minutes</div></div><span class="sp"></span><span class="pill ${s.open?'g':''}">${s.open?'Open':'Closed'}</span><button class="btn" data-a="toggle" data-v="${s.code}">${s.open?'Close session':'Reopen session'}</button></div>
+<div class="card tw"><table><tr><th>Rank</th><th>Student</th><th>Answered</th><th>Integrity</th><th>Score</th><th>Status</th></tr>${subs.map((x,i)=>`<tr data-a="drill" data-v="${x.id}"><td>${x.status=='done'?i+1:'–'}</td><td>${E(x.name)}</td><td>${qs.filter(q=>String(x.answers[q.id]??'').trim()).length} of ${qs.length}</td><td><span class="pill ${ic(integ(x))}">${integ(x)}</span></td><td>${x.status=='done'?Math.round(x.pct)+'%':'–'}</td><td>${x.status=='done'?'Submitted':'In progress'}</td></tr>`).join('')||`<tr><td colspan="6" class="mu">Waiting for students. Share the code above.</td></tr>`}</table></div>
+${dr?`<div class="card"><b>${E(dr.name)}</b><div class="mu">Integrity timeline</div>${dr.events.map(e=>`<div class="row"><span class="mu">${tm(e.t)}</span>${EV[e.k]}</div>`).join('')||'<p>No flagged events.</p>'}<div class="mu" style="margin-top:8px">Answers</div>${qs.map(q=>`<div class="row"><span class="pill ${dr.res?(dr.res[q.id]>=1?'g':dr.res[q.id]>0?'w':'r'):''}">${TN[q.type]}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%">${E(String(dr.answers[q.id]??'No answer').split('\n').join(' '))}</span></div>`).join('')}</div>`:''}</div>`}
+const KW=new Set('function return const let var if else for while new true false null this typeof'.split(' '));
+const shingles=c=>{const T=(c.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'').match(/\w+|[^\s\w]/g)||[]).map(t=>/^[A-Za-z_]/.test(t)&&!KW.has(t)?'v':t),S=new Set();for(let i=0;i<T.length-3;i++)S.add(T.slice(i,i+4).join(' '));return S};
+function similar(s,d){const out=[];s.questions.filter(q=>q.type=='code').forEach(q=>{const base=shingles(starter(q)),h=d.map(x=>[x.name,[...shingles(String(x.answers[q.id]||''))].filter(t=>!base.has(t))]);
+ for(let i=0;i<h.length;i++)for(let j=i+1;j<h.length;j++){const a=new Set(h[i][1]),b=h[j][1];if(a.size<4||b.length<4)continue;const sc=b.filter(t=>a.has(t)).length/new Set([...a,...b]).size;if(sc>=.8)out.push(`${h[i][0]} and ${h[j][0]}: ${Math.round(sc*100)}% similar code`)}});return out}
+function analytics(){const[L,s]=sess();if(!s)return bar('Analytics')+empty('No data yet','Publish a session and have students submit to see analytics.');
+ const d=SUBS.filter(x=>!x.practice&&x.status=='done');if(!d.length)return bar('Analytics',chips(L,s))+empty('No submissions yet','Results appear here as students submit.');
+ const p=d.map(x=>x.pct).sort((a,b)=>a-b),avg=p.reduce((a,b)=>a+b,0)/p.length,med=p.length%2?p[p.length>>1]:(p[p.length/2-1]+p[p.length/2])/2,bk=[0,0,0,0,0];p.forEach(v=>bk[Math.min(4,v/20|0)]++);const mx=Math.max(...bk);
+ const acc=s.questions.map(q=>({q,a:d.reduce((t,x)=>t+(x.res?.[q.id]??0),0)/d.length})),weak=acc.filter(x=>x.a<.5),sim=similar(s,d);
+ return bar('Analytics',chips(L,s))+`<div class="pg"><div class="card hd"><div><div class="big">${Math.round(avg)}%</div><div class="mu">Class average</div></div><div><div class="big">${Math.round(med)}%</div><div class="mu">Median</div></div><div><div class="big">${d.length}</div><div class="mu">Submitted</div></div></div>
+<div class="card"><b>Score distribution</b><div class="hist" style="margin-top:12px">${bk.map((c,i)=>`<div class="hb"><b>${c}</b><div class="bb" style="height:${c/mx*80}%"></div>${i*20}–${i*20+20}</div>`).join('')}</div></div>
+<div class="card"><b>Accuracy by question</b>${acc.map(x=>`<div class="row"><span style="width:44%;min-width:140px">${E(x.q.q.slice(0,70))}</span><div class="meter ${x.a<.5?'r':''}"><i style="width:${x.a*100}%"></i></div><span class="${x.a<.5?'bad':''}">${Math.round(x.a*100)}%</span></div>`).join('')}</div>
+<div class="card"><b>Weak topics</b><p>${weak.length?[...new Set(weak.map(x=>x.q.topic))].map(t=>`<span class="pill r">${E(t)}</span> `).join(''):'No question fell below 50%.'}</p>${weak.length?'<button class="btn pri" data-a="followup">Generate follow-up quiz</button>':''}</div>
+<div class="card"><b>Code similarity</b><p>${sim.length?sim.map(E).join('<br>'):'No suspicious matches in coding answers.'}</p></div></div>`}
+function bank(){const all=[...D.qs,...S.flatMap(s=>s.questions)],seen=new Set(),U=all.filter(q=>!seen.has(q.q)&&seen.add(q.q));
+ return bar('Question bank',`<input id="bq" placeholder="Search by topic or text" style="width:240px">`)+`<div class="pg">${U.map(q=>`<div class="card bi row" data-t="${E((q.q+' '+q.topic+' '+q.type).toLowerCase())}"><span class="pill">${TN[q.type]}</span><span class="pill">${E(q.topic)}</span><span style="flex:1;min-width:200px">${E(q.q.slice(0,140))}</span><button class="btn" data-a="addbank" data-v="${q.id}">Add to draft</button></div>`).join('')||empty('Bank is empty','Questions you generate or publish are saved here for reuse.')}</div>`}
+function join(){return bar('Join exam')+`<div class="pg" style="max-width:420px"><p class="mu">Enter your name and the 6-digit code from your teacher. If you lose connection, join again with the same name to continue where you stopped.</p><input id="nm" placeholder="Your name" value="${E(LS.get('cp.me')||'')}"><input id="cd" placeholder="6-digit code" inputmode="numeric" maxlength="6"><button class="btn pri" data-a="join">Start</button></div>`}
+function hist(){return bar('My history')+(HIST.length?`<div class="pg">${HIST.map(x=>`<div class="card row"><b>${E(x.title)}</b>${x.practice?'<span class="pill">Practice</span>':''}<span class="mu">${new Date(x.started).toLocaleDateString()}</span><span class="sp"></span>${x.status=='done'?`<span class="pill g">${Math.round(x.pct)}%</span>`:'<span class="pill w">In progress</span>'}<button class="btn" data-a="open" data-v="${x.id}">${x.status=='done'?'Review':'Resume'}</button></div>`).join('')}</div>`:empty('No attempts yet','Join an exam with a code and your results will be kept here on this device.','<button class="btn pri" data-a="nav" data-v="join">Join exam</button>'))}
+const cur=()=>exam.qs[exam.sub.qi];
+function ansV(q,sub){const v=sub.answers[q.id]??'';
+ if(q.type=='mcq')return q.view.map(o=>`<label class="opt"><input type="radio" name="o" data-ex value="${E(o)}" ${v===o?'checked':''}>${E(o)}</label>`).join('');
+ if(q.type=='blank')return `<input data-ex class="wide" value="${E(v)}" placeholder="Type your answer" autocomplete="off">`;
+ if(q.type=='short')return `<textarea data-ex rows="8" placeholder="Write your answer">${E(v)}</textarea>`;
+ return `<textarea data-ex class="code" spellcheck="false">${E(v)}</textarea><div class="row"><button class="btn" data-a="run">Run tests</button><span class="mu">JavaScript</span></div><div id="out" class="out"></div>`}
+function examV(){const{s,sub,qs,practice}=exam,q=cur();if(q.type=='code'&&sub.answers[q.id]==null){sub.answers[q.id]=starter(q);dirty=true}
+ return `<div class="bar"><b>${practice?'Practice':'Session '+s.code}</b><span class="mu">${E(sub.name)}</span><span class="sp"></span><span class="pill" id="tm"></span>${practice?'':'<span class="pill" id="ig"></span>'}</div>
+<div class="exam"><div class="qp"><div class="mu">Question ${sub.qi+1} of ${qs.length}, ${q.pts} ${q.pts>1?'points':'point'}</div><h2>${E(q.q)}</h2></div><div class="ap">${ansV(q,sub)}</div></div>
+<div class="foot"><div class="chips">${qs.map((x,i)=>`<button class="chip ${i==sub.qi?'on':String(sub.answers[x.id]??'').trim()?'d':''}" data-a="goto" data-v="${i}">${i+1}</button>`).join('')}</div><span class="sp"></span><button class="btn" data-a="goto" data-v="${sub.qi-1}">Previous</button><button class="btn" data-a="goto" data-v="${sub.qi+1}">Next</button><button class="btn pri" data-a="submit">Submit exam</button></div>`}
+function reviewV(){const sub=reviewSub;
+ return bar(sub.practice?'Practice result':'Result','<button class="btn" data-a="nav" data-v="hist">Close</button>')+`<div class="pg"><div class="card hd"><div class="big">${Math.round(sub.pct)}%</div><span class="sp"></span>${sub.practice?'':`<span class="pill ${ic(integ(sub))}">Integrity ${integ(sub)}</span>`}<button class="btn pri" data-a="practice">Practice missed questions</button></div>
+${sub.review.map(r=>`<div class="card"><div class="row"><span class="pill ${r.p>=1?'g':r.p>0?'w':'r'}">${r.p>=1?'Correct':r.p>0?'Partial':'Missed'}</span><span class="pill">${TN[r.type]}</span></div><p><b>${E(r.q)}</b></p>${r.type=='code'?`<pre>${E(r.answer)}</pre>`:`<p>Your answer: ${E(r.answer)||'No answer'}</p>`}<p class="mu">${E(r.key)}</p>${r.hint?`<button class="btn" data-a="why">Why was I wrong?</button><div class="hint" hidden>${E(r.hint)}</div>`:''}</div>`).join('')}</div>`}
+const VW={login,create,draft,sessions,analytics,bank,join,hist,review:reviewV,exam:examV};
+function render(){$('.app').className=view=='exam'?'app x':'app';$('#sd').innerHTML=side();$('#mn').innerHTML=VW[view]();if(view=='exam'){tick();upIg()}}
+function upIg(){const e=$('#ig');if(e&&exam){const n=integ(exam.sub);e.textContent='Integrity '+n;e.className='pill '+ic(n)}}
+function tick(){const el=$('#tm');if(!el||!exam)return;const{s,sub,practice}=exam;if(practice){el.textContent='No timer';return}const l=sub.started+s.dur*6e4-now();
+ if(l<=0){el.textContent='0:00';if(!exam.auto){exam.auto=1;tip('Time is up. Submitting your answers.');finish()}return}el.textContent=Math.floor(l/6e4)+':'+String(Math.floor(l/1e3)%60).padStart(2,'0')+' left'}
+setInterval(()=>{if(view=='exam'&&exam)tick()},500);
+async function flush(){if(!exam||!dirty)return;dirty=false;try{await api('PUT','/subs/'+exam.sub.id,{answers:exam.sub.answers,qi:exam.sub.qi})}catch(e){if(!/Time is up|submitted/.test(e.message))dirty=true}}
+setInterval(flush,2500);
+function remember(sub){LS.set('cp.me',sub.name);const ids=JSON.parse(LS.get('cp.ids')||'[]');if(!ids.includes(sub.id)){ids.push(sub.id);LS.set('cp.ids',JSON.stringify(ids))}}
+function startExam(d){off=d.now-Date.now();const{session:s,sub}=d,r=rng(sub.name+s.code);let qs=shuffle(s.questions,r).map(q=>q.type=='mcq'?{...q,view:shuffle(q.opts,r)}:q);
+ exam={s,sub,qs,practice:sub.practice};remember(sub);view='exam';if(!sub.practice)try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}conn();render()}
+async function finish(){if(!exam||exam.fin)return;exam.fin=1;await flush();
+ try{const d=await api('POST','/subs/'+exam.sub.id+'/submit');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}reviewSub=d.sub;view='review';exam=null;render()}
+ catch(e){exam.fin=0;tip(e.message);setTimeout(()=>{if(exam)exam.auto=0},3000)}}
+const live=()=>exam&&!exam.practice&&exam.sub.status=='live'&&view=='exam';
+function log(k){if(!live())return;exam.sub.events.push({t:Date.now(),k});api('POST','/subs/'+exam.sub.id+'/event',{k}).catch(()=>{});upIg()}
+addEventListener('blur',()=>log('tab'));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)log('fs')});
+document.addEventListener('paste',e=>{if(live()){e.preventDefault();log('paste');tip('Pasting is disabled during the exam.')}});
+['copy','cut'].forEach(n=>document.addEventListener(n,e=>{if(live()){e.preventDefault();log('copy')}}));document.addEventListener('contextmenu',e=>{if(live())e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key=='Tab'&&e.target.classList?.contains('code')&&e.target.hasAttribute('data-ex')){e.preventDefault();const t=e.target;t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}});
+// Live updates: teachers receive "update", students receive "closed". Reconnects automatically.
+let ws,wsFor,wsT,rf;
+function conn(){const code=role=='t'?selS:exam?.s.code;if(!code||(ws&&wsFor==code&&ws.readyState<2))return;if(ws)try{ws.close()}catch(e){}wsFor=code;
+ ws=new WebSocket((location.protocol=='https:'?'wss':'ws')+'://'+location.host+'/ws?code='+code+(role=='t'?'&token='+tok:''));
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type=='update'&&role=='t'){clearTimeout(rf);rf=setTimeout(async()=>{try{SUBS=(await api('GET','/sessions/'+selS+'/subs')).subs;if(view=='sessions'||view=='analytics')render()}catch(x){}},250)}
+  if(m.type=='closed'&&exam&&!exam.practice)tip('Your teacher closed this session.')};
+ ws.onclose=()=>{if(wsFor==code){clearTimeout(wsT);wsT=setTimeout(()=>{ws=null;conn()},2000)}}}
+async function loadT(){const[sr,lr]=await Promise.all([api('GET','/sessions'),api('GET','/limits')]);S=sr.sessions;LIM=lr.limits;if(!S.find(x=>x.code==selS))selS=S[0]?.code;SUBS=selS?(await api('GET','/sessions/'+selS+'/subs')).subs:[];conn()}
+async function loadH(){const ids=JSON.parse(LS.get('cp.ids')||'[]');HIST=ids.length?(await api('GET','/history?ids='+ids.join(','))).items:[]}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id=='ak'){customKey=t.value;return}
+  if(t.id=='bq'){const v=t.value.toLowerCase();document.querySelectorAll('.bi').forEach(x=>x.style.display=x.dataset.t.includes(v)?'':'none');return}
+ if(t.hasAttribute('data-ex')&&exam){const q=cur(),prev=t._l??t.value.length-(e.data?.length||1);if(!exam.practice&&e.inputType!='insertFromPaste'&&t.value.length-prev>30)log('burst');t._l=t.value.length;exam.sub.answers[q.id]=t.value;dirty=true;return}
+ const f=t.dataset.f;if(!f)return;if(f=='title'){D.title=t.value;saveD();return}const q=D.qs[t.dataset.qi];if(!q)return;
+ if(/^o\d$/.test(f))q.opts[+f[1]]=t.value;else if(f=='kw')q.kw=t.value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+ else if(f=='tests'){try{q.tests=JSON.parse(t.value);t.style.borderColor=''}catch(x){t.style.borderColor='var(--bad)'}}else if(f=='ans'&&q.type=='mcq')q.ans=+t.value;else if(f=='pts')q.pts=+t.value||1;else q[f]=t.value;saveD()});
+document.addEventListener('change',async e=>{if(e.target.id!='pdf'||!e.target.files[0])return;const st=$('#st');st.textContent='Reading PDF…';
+ try{$('#src').value=(await pdfText(e.target.files[0])).slice(0,20000);st.textContent='PDF text loaded. Check it, then generate questions.'}catch(x){st.textContent='Could not read that PDF. Paste its text instead.'}});
+async function authDo(path){const email=$('#em').value,password=$('#pw').value;try{tok=(await api('POST','/auth/'+path,{email,password})).token;LS.set('cp.tok',tok);view='create';await loadT();render()}catch(e){tip(e.message)}}
+const act={
+ role(v){role=v;view=v=='t'?(tok?'create':'login'):'join';if(v=='t'&&tok)loadT().then(render).catch(()=>{});render()},
+ async nav(v){view=v;try{if(role=='t'&&['sessions','analytics','bank'].includes(v))await loadT();if(v=='hist')await loadH()}catch(e){tip(e.message)}render()},
+  login(){authDo('login')},register(){authDo('register')},logout(){tok='';LS.del('cp.tok');S=[];SUBS=[];LIM=null;selS=null;if(ws)try{ws.close()}catch(e){}view='login';render()},
+  sample(){$('#src').value=SAMPLE},
+  async gen(){const b=$('#st'),n=Math.round(+$('#nq').value),ak=($('#ak')?.value||'').trim();if(!n||n<5||n>40){b.textContent='Choose between 5 and 40 questions.';return}b.textContent='Generating…';try{const r=await api('POST','/generate',{text:$('#src').value,n,...(ak?{apiKey:ak}:{})});if(r.limits)LIM=r.limits;D={title:'Generated assessment',qs:r.questions};saveD();view='draft';render();tip(r.questions.length+' questions ('+(r.source=='ai'?'AI':'rule-based')+'). You have '+(LIM?LIM.freeAiRemaining+' free AI & '+LIM.genRemaining+' prompts':'')+' remaining.'+(r.note?' '+r.note:''))}catch(e){if(/limit/i.test(e.message))loadT().then(render).catch(()=>{});b.textContent=e.message}},
+ add(v){D.qs.push(NEW[v]());saveD();render()},del(v){D.qs.splice(+v,1);saveD();render()},
+ async publish(){try{const r=await api('POST','/sessions',{title:D.title,questions:D.qs,dur:+$('#dur').value||20});selS=r.code;await loadT();view='sessions';render();tip('Published. Students join with '+r.code)}catch(e){tip(e.message)}},
+ async sel(v){selS=v;drillId=null;try{await loadT()}catch(e){tip(e.message)}render()},
+ async toggle(v){const s=S.find(x=>x.code==v);try{await api('PATCH','/sessions/'+v,{open:!s.open});s.open=!s.open}catch(e){tip(e.message)}render()},drill(v){drillId=drillId==v?null:v;render()},
+ followup(){const[,s]=sess(),d=SUBS.filter(x=>!x.practice&&x.status=='done');D={title:'Follow-up: '+s.title,qs:s.questions.filter(q=>d.reduce((t,x)=>t+(x.res?.[q.id]??0),0)/d.length<.5).map(q=>({...clone(q),id:uid()}))};saveD();view='draft';render();tip('Follow-up quiz drafted from weak questions')},
+ addbank(v){const q=[...D.qs,...S.flatMap(s=>s.questions)].find(x=>x.id==v);D.qs.push({...clone(q),id:uid()});saveD();tip('Added to your draft')},
+ async join(){try{const d=await api('POST','/join',{code:$('#cd').value.trim(),name:$('#nm').value.trim()});if(d.sub.status=='done'){remember(d.sub);reviewSub=d.sub;view='review';render()}else startExam(d)}catch(e){tip(e.message)}},
+ async open(v){try{const d=await api('GET','/subs/'+v);if(d.sub.status=='done'){reviewSub=d.sub;view='review';render()}else startExam(d)}catch(e){tip(e.message)}},
+ async goto(v){const n=+v;if(n<0||n>=exam.qs.length)return;exam.sub.qi=n;dirty=true;flush();render()},
+ async run(){const q=cur();$('#out').textContent='Running…';try{const r=(await api('POST','/subs/'+exam.sub.id+'/run',{qid:q.id,code:exam.sub.answers[q.id]||''})).results;$('#out').innerHTML=r.map((p,i)=>`<div class="${p?'ok':'bad'}">${p?'Passed':'Failed'}: test ${i+1}</div>`).join('')}catch(e){$('#out').textContent=e.message}},
+ submit(v,e){if(!exam.cf){exam.cf=1;e.target.textContent='Click again to confirm';setTimeout(()=>{if(exam){exam.cf=0;e.target.textContent='Submit exam'}},3500);return}finish()},
+ why(v,e){const h=e.target.nextElementSibling;h.hidden=!h.hidden},
+ async practice(){try{startExam(await api('POST','/subs/'+reviewSub.id+'/practice'))}catch(e){tip(e.message)}}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&act[a.dataset.a])act[a.dataset.a](a.dataset.v,e)});
+render();if(tok)loadT().then(render).catch(()=>{});
+</script></body></html>
