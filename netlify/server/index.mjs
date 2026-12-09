@@ -1,12 +1,8 @@
-import { onStart, onShutdown } from "@netlify/server";
+import { onShutdown } from "@netlify/server";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { server, wss, ensureDb, db } = require("../../server.js");
-
-onStart(async () => {
-  await ensureDb();
-});
+const { server, wss, db } = require("../../server.js");
 
 onShutdown(async ({ drained }) => {
   for (const client of wss.clients) {
