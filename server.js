@@ -24,6 +24,9 @@ const app = express(), server = http.createServer(app);
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+let dbReady;
+const ensureDb = () => (dbReady ||= db.init().catch(e => { dbReady = null; throw e; }));
+app.use('/api', (req, res, next) => req.path === '/health' ? next() : ensureDb().then(() => next()).catch(next));
 
 const wrap = f => (req, res) => Promise.resolve(f(req, res)).catch(e => { console.error(e); res.status(500).json({ error: 'Something went wrong on the server.' }); });
 const auth = (req, res, next) => { try { req.t = jwt.verify((req.headers.authorization || '').slice(7), SECRET); next(); } catch (e) { res.status(401).json({ error: 'Please sign in.' }); } };
@@ -84,7 +87,7 @@ app.get('/api/limits', auth, wrap(async (req, res) => {
 app.post('/api/generate', auth, wrap(async (req, res) => {
   const text = String(req.body.text || ''), n = Math.round(Number(req.body.n));
   if (!Number.isFinite(n) || n < MIN_QS || n > MAX_QS) return res.status(400).json({ error: `Choose between ${MIN_QS} and ${MAX_QS} questions.` });
-  if (text.trim().length < 200) return res.status(400).json({ error: 'Add at least a few sentences of text first.' });
+  if (text.trim().length < 10) return res.status(400).json({ error: 'Enter at least 10 characters of text or a topic.' });
   const tr = await db.q('select ai_used, gen_used from teachers where id=$1', [req.t.id]);
   if (!tr.rowCount) return res.status(401).json({ error: 'Please sign in.' });
   const cur = tr.rows[0], curLimits = formatLimits(cur);
@@ -198,6 +201,8 @@ app.get('/api/history', wrap(async (req, res) => {
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 const PORT = process.env.PORT || 3000;
-db.init().then(() => server.listen(PORT, () => console.log(`CodePules running at http://localhost:${PORT}`)))
-  .catch(e => { console.error('Could not connect to PostgreSQL. Check DATABASE_URL in .env.\n', e.message); process.exit(1); });
-module.exports = { server };
+if (require.main === module && !process.env.VERCEL) {
+  ensureDb().then(() => server.listen(PORT, () => console.log(`CodePules running at http://localhost:${PORT}`)))
+    .catch(e => { console.error('Could not connect to PostgreSQL. Check DATABASE_URL in .env.\n', e.message); process.exit(1); });
+}
+module.exports = { app, server, wss, ensureDb, db };

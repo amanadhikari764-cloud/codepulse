@@ -11,6 +11,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  r=await call('POST','/generate',{text,n:41},T);ok(r.s==400,'rejects n>40');
  r=await call('POST','/generate',{text,n:6},T);ok(r.s==200&&r.j.questions.length>=4&&['ai','rules'].includes(r.j.source),'generate ('+r.j.source+') '+r.j.questions?.length+' qs');
  ok(r.j.limits&&r.j.limits.genRemaining===9&&r.j.limits.freeAiRemaining===(r.j.source=='ai'?2:3),'limits decremented: ai='+r.j.limits?.freeAiRemaining+' gen='+r.j.limits?.genRemaining);
+ const rShort=await call('POST','/generate',{text:'Python loops and functions',n:5},T);ok(rShort.s==200&&rShort.j.questions.length>=4,'generate from short normal text ('+rShort.j.source+')');
  const qs=r.j.questions;r=await call('POST','/sessions',{title:'T',questions:qs,dur:10},T);ok(r.s==200&&/^\d{6}$/.test(r.j.code),'publish '+r.j.code);const code=r.j.code;
  r=await call('POST','/join',{code,name:'Ravi'});ok(r.s==200,'join');const d=r.j,id=d.sub.id;
  ok(!JSON.stringify(d.session).includes('"ans"')&&!JSON.stringify(d.session).includes('"kw"')&&!JSON.stringify(d.session).includes('tests'),'answers not leaked to student');

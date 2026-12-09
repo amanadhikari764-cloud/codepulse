@@ -16,6 +16,8 @@
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@electric-sql/pglite-socket": "^0.3.3",
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
